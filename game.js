@@ -84,3 +84,31 @@ function showFinal() {
 document.getElementById("battle-screen").classList.add("hidden");
 document.getElementById("final-screen").classList.remove("hidden");
 }
+function restartGame() {
+// Сбрасываем здоровье и уровень
+yuliaHP = 1500;
+currentLevel = 0;
+
+// Возвращаем здоровье Юлии
+document.getElementById("yulia-hp").style.width = "100%";
+document.getElementById("yulia-hp-text").textContent = "1500 / 1500 HP";
+
+// Возвращаем обычную картинку Юлии
+document.querySelector("#yulia-sprite img").src = "images/yulia-boss.png";
+
+// Возвращаем уровень
+document.getElementById("level").textContent = "УРОВЕНЬ 0 / 3";
+
+// Сбрасываем кнопки атак
+for (let i = 0; i < 3; i++) {
+    const button = document.getElementById("attack-" + i);
+    button.disabled = false;
+}
+
+// Возвращаем начальные экраны
+document.getElementById("final-screen").classList.add("hidden");
+document.getElementById("start-screen").classList.remove("hidden");
+
+// Возвращаем начальное сообщение
+document.getElementById("battle-message").textContent = "ойойой";
+}
